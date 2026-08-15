@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pgai-athena-voice-bot"
+version = "0.1.0"
+description = "Automated patient voice bot for the Pretty Good AI Athena challenge."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "twilio>=9.3.0",
+  "websockets>=15.0",
+  "openai>=1.99.0",
+  "python-dotenv>=1.0.1",
+  "requests>=2.32.0",
+  "python-multipart>=0.0.9",
+  "pytest>=8.3.0",
+]
+
+[project.scripts]
+athena-voice-bot = "athena_voice_bot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

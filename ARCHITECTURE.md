@@ -1,0 +1,6 @@
+# Architecture
+
+The bot uses Twilio Programmable Voice for the actual outbound call and Twilio Media Streams for full-duplex audio. A local FastAPI server exposes Twilio webhooks; when Twilio reaches the assessment number, it connects the call audio to `/media/{run_id}/{call_id}/{scenario_id}` over WebSocket. That media stream is bridged directly into OpenAI Realtime using PCMU audio in both directions, so the patient bot can listen and speak with low latency instead of running a brittle text-only script. Each call is tied to a scenario manifest, a live two-speaker transcript, Twilio status events, and the final recording callback.
+
+The main design choice is to keep the caller simulation scenario-driven but not line-by-line scripted. The Realtime model receives a patient persona, goal, probes, success criteria, privacy constraints, and call-ending rules, then adapts turn by turn to the receiving agent. This better matches the challenge rubric: coherent voice conversation matters first, but the scenarios still steer toward useful bugs such as unsafe scheduling, refill promises, privacy leakage, hallucinated office details, weak clarification, and poor interruption handling. The code is intentionally small enough to review quickly, with a hard guard that refuses to call anything except `+1-805-439-8008`.
+
